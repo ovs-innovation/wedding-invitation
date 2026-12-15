@@ -5,7 +5,6 @@ const wedding = new Date(INVITE.when);
 const names = `${INVITE.groom} & ${INVITE.bride}`;
 
 function fillInvitation() {
-  // Display the ceremony in India even when guests open the page overseas.
   const format = options => wedding.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", ...options });
   const day = format({ day: "numeric" });
   const weekday = format({ weekday: "long" });
@@ -19,16 +18,21 @@ function fillInvitation() {
     monthDotYear: monthYear.replace(" ", " · "),
     fullDate: `${weekday}, ${day} ${monthYear} · ${INVITE.city}`
   };
-  document.querySelectorAll("[data-key]").forEach(node => node.textContent = fields[node.dataset.key]);
+  document.querySelectorAll("[data-key]").forEach(node => {
+    node.textContent = fields[node.dataset.key];
+  });
   document.title = `${names} · Wedding Invitation`;
-  document.querySelector('meta[name="description"]').content = `You’re invited to celebrate ${names}, ${fields.fullDate}.`;
+  document.querySelector('meta[name="description"]').content =
+    `You’re invited to celebrate ${names}, ${fields.fullDate}.`;
   $("#directions").href = INVITE.maps;
   const timestamp = date => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const end = new Date(wedding.getTime() + 3 * 3600000);
   $("#calendar").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
-    action: "TEMPLATE", text: `Wedding · ${names}`, dates: `${timestamp(wedding)}/${timestamp(end)}`,
+    action: "TEMPLATE", text: `Wedding · ${names}`,
+    dates: `${timestamp(wedding)}/${timestamp(end)}`,
     location: `${INVITE.venue}, ${INVITE.city}`
   });
+  document.documentElement.style.setProperty("--hero", `url("${INVITE.hero || INVITE.photos[0]}")`);
   for (const ornament of document.querySelectorAll(".ornament")) {
     ornament.innerHTML = '<svg viewBox="0 0 20 20"><path d="M10 1Q12 8 19 10Q12 12 10 19Q8 12 1 10Q8 8 10 1"/></svg>';
   }
@@ -41,8 +45,10 @@ function tick() {
     $("#married").hidden = false;
     return;
   }
-  const values = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24,
-    Math.floor(remaining / 60) % 60, remaining % 60];
+  const values = [
+    Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24,
+    Math.floor(remaining / 60) % 60, remaining % 60
+  ];
   document.querySelectorAll("#clock span").forEach((node, i) => {
     node.textContent = String(values[i]).padStart(2, "0");
   });
@@ -82,24 +88,24 @@ more.onclick = () => scrollArea.scrollTo({
   behavior: reducedMotion.matches ? "instant" : "smooth"
 });
 
-// Measure the actual script glyphs so both names and the ampersand stay on one line.
 function fitNames() {
   const heading = $("h1");
   const available = heading.parentElement.clientWidth;
   const fixed = $(".amp").getBoundingClientRect().width + hero.clientWidth * .04;
-  heading.style.fontSize = "14cqw";
+  heading.style.fontSize = "";
   const natural = heading.getBoundingClientRect().width;
   if (natural > available) {
-    heading.style.fontSize = `${14 * (available - fixed) / (natural - fixed)}cqw`;
+    const current = parseFloat(getComputedStyle(heading).fontSize);
+    heading.style.fontSize = `${current * (available - fixed) / (natural - fixed)}px`;
   }
 }
 function updateScroll() {
   const progress = Math.min(1, Math.max(0, scrollArea.scrollTop / hero.offsetHeight));
-  frame.style.opacity = Math.min(1, Math.max(0, (progress - .35) / .4));
+  frame.style.opacity = Math.min(.35, Math.max(0, (progress - .5) / .5));
   if (scrollArea.scrollTop > 12) more.hidden = true;
   if (!reducedMotion.matches) {
     $(".landscape").style.transform = `translateY(${progress * 8}%) scale(${1 + progress * .04})`;
-    $(".hero-copy").style.transform = `translateY(${-progress * 30}%)`;
+    $(".hero-copy").style.transform = `translateY(${-progress * 24}%)`;
   }
 }
 scrollArea.addEventListener("scroll", updateScroll, { passive: true });
@@ -125,21 +131,21 @@ function initScratchCard() {
     const w = foil.width = Math.round(foil.clientWidth * devicePixelRatio);
     const h = foil.height = Math.round(foil.clientHeight * devicePixelRatio);
     const gold = ctx.createLinearGradient(0, 0, w, h);
-    ["#ba862e","#f4da89","#cb9b3e","#f6e4a7","#ac792d"].forEach((color, i) => gold.addColorStop(i / 4, color));
+    ["#ba862e", "#f4da89", "#cb9b3e", "#f6e4a7", "#ac792d"].forEach((color, i) => gold.addColorStop(i / 4, color));
     ctx.fillStyle = gold;
     ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 320; i++) {
-      ctx.fillStyle = `rgba(255,255,255,${Math.random() * .55})`;
+    for (let i = 0; i < 280; i++) {
+      ctx.fillStyle = `rgba(255,255,255,${Math.random() * .5})`;
       ctx.fillRect(Math.random() * w, Math.random() * h, w / 240, w / 240);
     }
     ctx.strokeStyle = "#69421280";
     ctx.setLineDash([w / 90, w / 90]);
     ctx.strokeRect(.022 * w, .022 * w, .956 * w, h - .044 * w);
     ctx.fillStyle = "#684112";
-    ctx.font = `bold ${w * .038}px Georgia,serif`;
+    ctx.font = `bold ${w * .036}px Georgia,serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("✦  SCRATCH TO REVEAL THE DATE  ✦", w / 2, h / 2, w * .87);
+    ctx.fillText("✦  SCRATCH TO REVEAL  ✦", w / 2, h / 2, w * .86);
   }
   const observer = new ResizeObserver(paint);
   observer.observe(foil);
@@ -186,7 +192,7 @@ function initPhotos(photos) {
   const strip = $("#photos");
   const viewer = $("#viewer");
   const image = $("#viewer img");
-  const tilts = [-3, 2.5, -1.5, 3, -2.5, 1.5, -3, 2];
+  const tilts = [-2.5, 2, -1.5, 2.5];
   let active = 0;
   function select(index) {
     active = (index + photos.length) % photos.length;

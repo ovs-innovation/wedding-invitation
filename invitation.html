@@ -10,14 +10,15 @@
   <script>
     // Edit these details here. Run `node build.cjs` to refresh the single-file index.html.
     const INVITE = {
-      groom: "Shashank", bride: "Vandana", hashtag: "#SHAVANDANA❤️",
-      when: "2027-01-25T19:00:00+05:30", city: "Prayagraj",
-      venue: "Prayagraj",
-      maps: "https://maps.google.com/?q=Prayagraj",
+      groom: "Shashank", bride: "Vandana", hashtag: "#SHAVANDANA",
+      when: "2027-01-25T19:00:00+05:30", city: "Vindhyachal",
+      venue: "Vindhyachal",
+      maps: "https://maps.google.com/?q=Vindhyachal,+Mirzapur",
+      hero: "assets/WhatsApp Image 2026-12-15 at 11.17.26.jpeg",
       photos: [
         "assets/WhatsApp Image 2026-12-15 at 11.17.26.jpeg",
-        "assets/WhatsApp Image 2026-12-15 at 11.17.29.jpeg",
         "assets/WhatsApp Image 2026-12-15 at 11.17.31.jpeg",
+        "assets/WhatsApp Image 2026-12-15 at 11.17.29.jpeg",
         "assets/WhatsApp Image 2026-12-15 at 11.17.31 (1).jpeg"
       ]
     };
@@ -29,6 +30,7 @@
     <main>
       <header id="hero">
         <div class="landscape"></div>
+        <div class="hero-veil" aria-hidden="true"></div>
         <div class="hero-copy">
           <p class="blessing" lang="hi">॥ श्री गणेशाय नमः ॥</p>
           <p class="label">The wedding of</p>
@@ -45,7 +47,7 @@
       <section class="family">
         <div class="rise">
           <p class="label">Together with their families</p>
-          <p class="message serif">With hearts full of love and happiness, we invite you to celebrate the beginning of our forever. Join us as <span data-key="names"></span> tie the knot and begin a beautiful new journey together❤️</p>
+          <p class="message serif">With hearts full of love and happiness, we invite you to celebrate the beginning of our forever. Join us as <span data-key="names"></span> tie the knot in Vindhyachal, with the blessings of Shri Ganesh Ji.</p>
         </div>
         <div class="names script">
           <p class="rise" data-key="groom"></p>
@@ -53,6 +55,17 @@
           <p class="rise" data-key="bride"></p>
         </div>
       </section>
+
+      <section class="portrait">
+        <div class="rise">
+          <p class="label">The couple</p>
+          <div class="ornament" aria-hidden="true"></div>
+        </div>
+        <figure class="portrait-frame rise">
+          <img src="assets/WhatsApp Image 2026-12-15 at 11.17.31.jpeg" alt="Shashank and Vandana" loading="lazy">
+        </figure>
+      </section>
+
       <div class="ornament" aria-hidden="true"></div>
 
       <section class="save">
@@ -72,6 +85,7 @@
           <button id="reveal">Tap here to reveal instead</button>
         </div>
       </section>
+
       <section class="countdown">
         <div class="rise">
           <p class="label">Counting down</p>
@@ -85,6 +99,7 @@
           <p class="full-date" data-key="fullDate"></p>
         </div>
       </section>
+
       <section class="celebrations">
         <div class="rise">
           <p class="label">Join us for</p>
@@ -107,6 +122,7 @@
           </div>
         </article>
       </section>
+
       <section class="moments">
         <div class="rise">
           <p class="label">Our moments</p>
@@ -118,10 +134,12 @@
           <div id="dots" aria-hidden="true"></div>
         </div>
       </section>
+
       <footer>
         <div class="rise">
           <div class="ornament" aria-hidden="true"></div>
-          <p class="message serif">Your presence will make our celebration even more special❤️</p>
+          <div class="footer-ganesh" aria-hidden="true"></div>
+          <p class="message serif">Your presence will make our celebration even more special.</p>
           <p class="script" data-key="names"></p>
           <p class="label" data-key="hashtag"></p>
         </div>
@@ -129,21 +147,25 @@
       </footer>
     </main>
   </div>
+
   <div class="overlay" id="frame" aria-hidden="true"></div>
   <div class="overlay" id="controls" hidden>
     <button class="prompt" id="more">Scroll to see more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <button id="music" aria-label="Play music"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
   </div>
   <audio id="song" src="assets/music.mp3" loop preload="metadata"></audio>
+
   <div class="overlay" id="cover">
     <div class="envelope"></div>
     <div class="cover-copy">
+      <p class="blessing" lang="hi">॥ शुभ विवाह ॥</p>
       <p class="script">You’re invited</p>
       <p class="label" data-key="names"></p>
     </div>
     <button id="seal" aria-label="Open invitation"></button>
-    <button class="prompt" id="open"><span aria-hidden="true">👆</span>Tap the seal to open</button>
+    <button class="prompt" id="open">Tap the seal to open</button>
   </div>
+
   <dialog id="viewer" aria-label="Photo viewer">
     <img alt="" draggable="false">
     <button aria-label="Previous photo">‹</button>
