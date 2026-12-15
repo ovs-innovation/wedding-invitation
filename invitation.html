@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf3ea">
+  <meta name="robots" content="noindex">
+  <title>Shashank &amp; Vandana · Wedding Invitation</title>
+  <meta name="description" content="You’re invited to celebrate the wedding of Shashank &amp; Vandana.">
+  <script>
+    // Edit these details here. Run `node build.cjs` to refresh the single-file index.html.
+    const INVITE = {
+      groom: "Shashank", bride: "Vandana", hashtag: "#SHAVANDANA❤️",
+      when: "2027-01-25T19:00:00+05:30", city: "Prayagraj",
+      venue: "Prayagraj",
+      maps: "https://maps.google.com/?q=Prayagraj",
+      photos: [
+        "assets/WhatsApp Image 2026-12-15 at 11.17.26.jpeg",
+        "assets/WhatsApp Image 2026-12-15 at 11.17.29.jpeg",
+        "assets/WhatsApp Image 2026-12-15 at 11.17.31.jpeg",
+        "assets/WhatsApp Image 2026-12-15 at 11.17.31 (1).jpeg"
+      ]
+    };
+  </script>
+  <link rel="stylesheet" href="invitation.css">
+</head>
+<body>
+  <div id="scroll" inert>
+    <main>
+      <header id="hero">
+        <div class="landscape"></div>
+        <div class="hero-copy">
+          <p class="blessing" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+          <p class="label">The wedding of</p>
+          <h1><span data-key="groom"></span><span class="amp">&amp;</span><span data-key="bride"></span></h1>
+          <div class="ribbon">
+            <span class="label" data-key="weekday"></span>
+            <span class="serif" data-key="day"></span>
+            <span class="label" data-key="monthYear"></span>
+          </div>
+          <p class="city serif" data-key="city"></p>
+        </div>
+      </header>
+
+      <section class="family">
+        <div class="rise">
+          <p class="label">Together with their families</p>
+          <p class="message serif">With hearts full of love and happiness, we invite you to celebrate the beginning of our forever. Join us as <span data-key="names"></span> tie the knot and begin a beautiful new journey together❤️</p>
+        </div>
+        <div class="names script">
+          <p class="rise" data-key="groom"></p>
+          <p class="rise">weds</p>
+          <p class="rise" data-key="bride"></p>
+        </div>
+      </section>
+      <div class="ornament" aria-hidden="true"></div>
+
+      <section class="save">
+        <div class="rise">
+          <p class="label">A little surprise</p>
+          <h2>Save the date</h2>
+          <div class="ornament" aria-hidden="true"></div>
+        </div>
+        <div class="rise">
+          <div class="ticket">
+            <p class="label" data-key="weekday"></p>
+            <p class="serif" data-key="day"></p>
+            <p class="label" data-key="monthDotYear"></p>
+            <p class="serif city" data-key="city"></p>
+            <canvas id="foil" role="img" aria-label="Scratch to reveal the wedding date"></canvas>
+          </div>
+          <button id="reveal">Tap here to reveal instead</button>
+        </div>
+      </section>
+      <section class="countdown">
+        <div class="rise">
+          <p class="label">Counting down</p>
+          <h2>Until we say “I do”</h2>
+          <div class="ornament" aria-hidden="true"></div>
+          <p class="script" id="married" hidden>Just married!</p>
+          <div id="clock" role="timer">
+            <div><span></span>Days</div><div><span></span>Hours</div>
+            <div><span></span>Minutes</div><div><span></span>Seconds</div>
+          </div>
+          <p class="full-date" data-key="fullDate"></p>
+        </div>
+      </section>
+      <section class="celebrations">
+        <div class="rise">
+          <p class="label">Join us for</p>
+          <h2>The celebrations</h2>
+          <div class="ornament" aria-hidden="true"></div>
+        </div>
+        <article class="event rise">
+          <p class="label"><span data-key="weekday"></span> · <span data-key="day"></span><sup data-key="suffix"></sup> <span data-key="shortMonth"></span> · <span data-key="time"></span></p>
+          <h3>Wedding</h3>
+          <p class="serif" data-key="venue"></p>
+          <div class="actions">
+            <a id="directions" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              Directions
+            </a>
+            <a id="calendar" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              Save date
+            </a>
+          </div>
+        </article>
+      </section>
+      <section class="moments">
+        <div class="rise">
+          <p class="label">Our moments</p>
+          <h2>Before the big day</h2>
+          <div class="ornament" aria-hidden="true"></div>
+        </div>
+        <div class="rise">
+          <div id="photos" aria-label="Our moments"></div>
+          <div id="dots" aria-hidden="true"></div>
+        </div>
+      </section>
+      <footer>
+        <div class="rise">
+          <div class="ornament" aria-hidden="true"></div>
+          <p class="message serif">Your presence will make our celebration even more special❤️</p>
+          <p class="script" data-key="names"></p>
+          <p class="label" data-key="hashtag"></p>
+        </div>
+        <a class="label rise" href="https://aavjoo.in/from-invite" target="_blank" rel="noreferrer">Crafted with love by Aavjoo</a>
+      </footer>
+    </main>
+  </div>
+  <div class="overlay" id="frame" aria-hidden="true"></div>
+  <div class="overlay" id="controls" hidden>
+    <button class="prompt" id="more">Scroll to see more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button id="music" aria-label="Play music"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+  </div>
+  <audio id="song" src="assets/music.mp3" loop preload="metadata"></audio>
+  <div class="overlay" id="cover">
+    <div class="envelope"></div>
+    <div class="cover-copy">
+      <p class="script">You’re invited</p>
+      <p class="label" data-key="names"></p>
+    </div>
+    <button id="seal" aria-label="Open invitation"></button>
+    <button class="prompt" id="open"><span aria-hidden="true">👆</span>Tap the seal to open</button>
+  </div>
+  <dialog id="viewer" aria-label="Photo viewer">
+    <img alt="" draggable="false">
+    <button aria-label="Previous photo">‹</button>
+    <button aria-label="Next photo">›</button>
+    <p></p>
+  </dialog>
+  <script src="invitation.js"></script>
+</body>
+</html>
